@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nieve" aria-hidden="true"></div>
+
+    <main class="marco">
+        <div class="adorno adorno-izq" aria-hidden="true">❦</div>
+        <div class="adorno adorno-der" aria-hidden="true">❦</div>
+
+        <section id="inicio" class="pantalla activa">
+            <div class="detalle" aria-hidden="true">✧ ❄ ✧</div>
+            <h1>Feliz Navidad</h1>
+            <p class="saludo">
+                Espero que tengas una hermosa Navidad,
+                llena de alegría, cariño y momentos bonitos.
+                Te preparé un regalito con mucho cariño.
+            </p>
+            <p class="pregunta">¿Querés ver tu regalo?</p>
+
+            <div class="opciones">
+                <button class="opcion" type="button" onclick="mostrar('porfi')">
+                    <img src="tsundere.webp" alt="Chica tsundere">
+                    <span>NO QUIERO TU REGALO IDIOTA</span>
+                </button>
+
+                <a class="opcion" href="regalo.html" target="_blank" rel="noopener">
+                    <img src="regalo.webp" alt="Regalo de Navidad">
+                    <span>shiii quielo vel :3</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="porfi" class="pantalla" hidden>
+            <div class="detalle" aria-hidden="true">✧ ❄ ✧</div>
+            <p class="pregunta">
+                PORFIIII ESTA PAGINA ME COSTO MUCHO DE CREAR 😭😭😭
+            </p>
+
+            <div class="opciones">
+                <button class="opcion" type="button" onclick="mostrar('insistencia')">
+                    <img src="chica.webp" alt="Chica insistiendo">
+                    <span>YA TE DIJE QUE NO QUIEROOO</span>
+                </button>
+
+                <a class="opcion" href="regalo.html" target="_blank" rel="noopener">
+                    <img src="gatito.webp" alt="Gatito">
+                    <span>uhmmm muenito a vel :3</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="insistencia" class="pantalla" hidden>
+            <div class="detalle" aria-hidden="true">✧ ❄ ✧</div>
+            <img class="imagen-final" src="images (7).jpg" alt="Regalo">
+</div>
+            <p class="pregunta">menoje lo veras si o si >:[</p>
+            <a class="boton" href="regalo.html" target="_blank" rel="noopener">
+                Ver mi regalo :3
+            </a>
+        </section>
+    </main>
+
+    <script>
+        function mostrar(id) {
+            const destino = document.getElementById(id);
+            if (!destino) return;
+
+            document.querySelectorAll('.pantalla').forEach(pantalla => {
+                pantalla.hidden = true;
+                pantalla.classList.remove('activa');
+            });
+
+            destino.hidden = false;
+            destino.classList.add('activa');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const nieve = document.querySelector('.nieve');
+        for (let i = 0; i < 45; i++) {
+            const copo = document.createElement('span');
+            copo.className = 'copo';
+            copo.textContent = ['❄', '❅', '•'][i % 3];
+            copo.style.left = Math.random() * 100 + '%';
+            copo.style.fontSize = (8 + Math.random() * 15) + 'px';
+            copo.style.animationDuration = (6 + Math.random() * 9) + 's';
+            copo.style.animationDelay = (-Math.random() * 15) + 's';
+            nieve.appendChild(copo);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu regalito</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nieve" aria-hidden="true"></div>
+
+    <main class="marco">
+        <div class="adorno adorno-izq" aria-hidden="true">❦</div>
+        <div class="adorno adorno-der" aria-hidden="true">❦</div>
+
+        <section class="pantalla activa">
+            <div class="detalle" aria-hidden="true">✧ ❄ ✧</div>
+            <h1>Tu regalito</h1>
+
+            <p class="pregunta">
+                espero que te guste me tarde demasiado pero lo logre terminar a tiempo :3
+            </p>
+
+            <div class="marco-video">
+                <span class="adorno-video" aria-hidden="true">🎀</span>
+                <video controls playsinline preload="metadata">
+                    <source src="regalo.mp4" type="video/mp4">
+                    Tu navegador no puede reproducir este video.
+                </video>
+            </div>
+
+            <audio id="musica" controls loop preload="auto"
+                   src="musica.mp3">
+                Tu navegador no puede reproducir este audio.
+            </audio>
+
+            <a href="index.html" class="boton-inicio">
+                🏠 Página principal
+            </a>
+        </section>
+    </main>
+
+    <script>
+        const nieve = document.querySelector('.nieve');
+        for (let i = 0; i < 45; i++) {
+            const copo = document.createElement('span');
+            copo.className = 'copo';
+            copo.textContent = ['❄', '❅', '•'][i % 3];
+            copo.style.left = Math.random() * 100 + '%';
+            copo.style.fontSize = (8 + Math.random() * 15) + 'px';
+            copo.style.animationDuration = (6 + Math.random() * 9) + 's';
+            copo.style.animationDelay = (-Math.random() * 15) + 's';
+            nieve.appendChild(copo);
+        }
+    </script>
+</body>
+</html>
